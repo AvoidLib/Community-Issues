@@ -23,7 +23,7 @@ def analyze():
   if len(sections) <= 2:
     flag()
 
-  if len(sections[0].split(" ")) < 6:
+  if len(sections[0].split(" ")) < 6 and (len(sections) < 3 or len(sections[3].split(" ")) <= 6):
     flag()
   
   checksame(sections)
