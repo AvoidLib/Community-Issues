@@ -1,0 +1,93 @@
+name: 🪲 Report a bug
+description: Report unexpected behaviour
+#title: ""
+labels: ["bug", "triage"]
+projects: []
+#assignees:
+#  - octocat
+#type: bug
+body:
+  #- type: markdown
+  #  attributes:
+  #    value: |
+  #      Thanks for taking the time to fill out this bug report!
+  #      Please note that this is only when your game DIDN'T crash.
+  #      
+  #      Typically this should be filed by devs or modpack makers.
+  #- type: input
+  #  id: contact
+  #  attributes:
+  #    label: Contact Details
+  #    description: How can we get in touch with you if we need more info?
+  #    placeholder: ex. email@example.com
+  #  validations:
+  #    required: false
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: Bug description
+      #description: Also tell us, what did you expect to happen?
+      placeholder: |-
+        A clear and concise description of what the bug is.
+        E.g.:
+
+          I tried to use Client.getUser().setNick(...), and the reporting context didn't update!
+      #value: ""
+    validations:
+      required: true
+  - type: dropdown
+    id: project
+    attributes:
+      label: What project are you using?
+      multiple: false
+      options:
+        - Avoid
+        - Avoid Mod Template
+        - Backported
+    validations:
+      required: true
+  - type: input
+    id: mcver
+    attributes:
+      label: Minecraft version
+      description: What version of Minecraft are you using?
+      placeholder: 26.3 / 26.2 / 26.1 / 1.21.11 / 1.21.10 / 1.21.8 / 1.21.5 / ...
+    validations:
+      required: true
+  - type: input
+    id: javaver
+    attributes:
+      label: Java version
+      description: What version of Java are you using?
+      placeholder: 25 / 21 / 17 / ...
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS
+      description: What operating system are you using?
+      placeholder: Windows 10 / macOS Ventura / ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Please copy and paste any relevant log output. This will be automatically formatted into code, so no need for backticks.
+      render: shell
+  #- type: checkboxes
+  #  id: terms
+  #  attributes:
+  #    label: Code of Conduct
+  #    description: By submitting this issue, you agree to follow our [Code of Conduct](https://example.com).
+  #    options:
+  #      - label: I agree to follow this project's Code of Conduct
+  #        required: true
+  - type: upload
+    id: screenshots
+    attributes:
+      label: Upload screenshots
+      description: If applicable, add screenshots to help explain your problem.
+    validations:
+      required: false
