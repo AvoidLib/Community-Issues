@@ -5,11 +5,15 @@ import subprocess
 
 def flag():
   subprocess.run("gh issue delete {} --yes".format(os.environ['ISSUE_NUM']), shell=True)
-  subprocess.run('gh api --method PUT -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2026-03-10" /user/blocks/{}'.format(os.environ['ISSUE_USER']), shell=True)
+  subprocess.run('gh api --method PUT -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2026-03-10" /orgs/AvoidLib/blocks/{}'.format(os.environ['ISSUE_USER']), shell=True)
 
   sys.exit(0)
 
 def analyze():
+  if os.environ['ISSUE_USER'].strip() == 'Olafcio1':
+    if not os.environ['ISSUE_TITLE'].strip().startswith('test:'):
+      return
+
   body = os.environ['ISSUE_BODY']
   sections = ["\n".join(sct.split("\n")[1:]).strip() for sct in body.split("###")]
   

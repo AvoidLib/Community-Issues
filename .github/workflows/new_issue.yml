@@ -20,6 +20,7 @@ jobs:
           python new-issue.py
         env:
           ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
           ISSUE_USER: ${{ github.event.issue.user.login }}
           ISSUE_NUM: ${{ github.event.issue.number }}
           GH_REPO: ${{ github.repository }}
