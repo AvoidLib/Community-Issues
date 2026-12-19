@@ -23,6 +23,14 @@ def analyze():
   checkwords()
   checkcapt()
 
+  num = os.environ['ISSUE_NUM']
+  if sections[1] == "Avoid":
+    subprocess.run('gh issue edit {} --add-label "project: Avoid Framework"'.format(num), shell=True)
+  elif sections[1] == "Backported":
+    subprocess.run('gh issue edit {} --add-label "project: Backported"'.format(num), shell=True)
+  elif sections[1] == "Avoid Mod Template":
+    subprocess.run('gh issue edit {} --add-label "project: Mod Template"'.format(num), shell=True)
+
 def hasletters(word):
   for letter in word:
     if letter in string.ascii_letters:
