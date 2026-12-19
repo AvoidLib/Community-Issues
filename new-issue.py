@@ -16,6 +16,9 @@ def analyze():
 
   body = os.environ['ISSUE_BODY']
   sections = ["\n".join(sct.split("\n")[1:]).strip() for sct in body.split("###")]
+
+  if sections[0] == "":
+    sections.pop(0)
   
   if len(sections) <= 2:
     flag()
@@ -23,9 +26,9 @@ def analyze():
   if len(sections[0].split(" ")) < 6:
     flag()
   
-  checksame()
-  checkwords()
-  checkcapt()
+  checksame(sections)
+  checkwords(sections)
+  checkcapt(sections)
 
   num = os.environ['ISSUE_NUM']
   if sections[1] == "Avoid":
@@ -42,12 +45,12 @@ def hasletters(word):
 
   return False
 
-def checkcapt():
+def checkcapt(sections):
   for sct in sections:
     if hasletters(sct) and sct.upper()==sct:
       flag()
 
-def checksame():
+def checksame(sections):
   initial = sections[0].lower()
 
   for sct in sections[1:]:
@@ -75,7 +78,7 @@ def checkwordsin(sct):
     if norept(word) in sct:
       flag()
 
-def checkwords():
+def checkwords(sections):
   for sct in sections:
     if checkwordsin(sct):
       flag()
