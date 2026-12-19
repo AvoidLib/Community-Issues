@@ -1,0 +1,71 @@
+import os
+import sys
+import string
+import subprocess
+
+def flag():
+  subprocess.run("gh issue delete {} --yes".format(os.environ['ISSUE_NUM']), shell=True)
+  subprocess.run('gh api --method PUT -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2026-03-10" /user/blocks/{}'.format(os.environ['ISSUE_USER']), shell=True)
+
+  sys.exit(0)
+
+def analyze():
+  body = os.environ['ISSUE_BODY']
+  sections = ["\n".join(sct.split("\n")[1:]).strip() for sct in body.split("###")]
+  
+  if len(sections) <= 2:
+    flag()
+
+  if len(sections[0].split(" ")) < 6:
+    flag()
+  
+  checksame()
+  checkwords()
+  checkcapt()
+
+def hasletters(word):
+  for letter in word:
+    if letter in string.ascii_letters:
+      return True
+
+  return False
+
+def checkcapt():
+  for sct in sections:
+    if hasletters(sct) and sct.upper()==sct:
+      flag()
+
+def checksame():
+  initial = sections[0].lower()
+
+  for sct in sections[1:]:
+    if sct.lower() != initial:
+      return
+
+  flag()
+
+def norept(word):
+  out = ""
+  last = ""
+
+  for letter in word:
+    if letter != last:
+      out += letter
+      last = letter
+
+  return out
+
+def checkwordsin(sct):
+  bad = ("claude", "chatgpt", "artificialintelligence", "—", "–", "ai-powered",)
+  sct = norept(sct.replace(" ", "").lower())
+
+  for word in bad:
+    if norept(word) in sct:
+      flag()
+
+def checkwords():
+  for sct in sections:
+    if checkwordsin(sct):
+      flag()
+
+analyze()
